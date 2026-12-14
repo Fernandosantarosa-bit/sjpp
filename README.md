@@ -1,24 +1,57 @@
 # S.J.P.P. — Portal Institucional
 
-Portal institucional do Partido Social Juntos Pelo Povo, projecto “Eco no Silêncio”.
+**Portal institucional | Projecto “Eco no Silêncio”**
 
-## Stack
-- React + Vite
-- Supabase (PostgreSQL, conteúdos institucionais e formulário de contacto)
-- GitHub para versionamento
-- Vercel para integração e deploy contínuo
+Repositório do portal institucional desenvolvido para apresentar informação, conteúdos e canais de contacto de forma organizada e acessível.
 
-## Desenvolvimento
+## Funcionalidades do portal
+
+- Apresentação institucional
+- Eixos e conteúdos programáticos
+- Notícias e actualizações
+- Agenda e eventos
+- Documentos públicos
+- Formulário de contacto
+
+## Tecnologias
+
+- React
+- Vite
+- Supabase (PostgreSQL e conteúdos)
+- Vercel (estrutura preparada para publicação)
+
+## Desenvolvimento local
+
+Requisitos: Node.js e npm.
+
 ```bash
+git clone https://github.com/Fernandosantarosa-bit/sjpp.git
+cd sjpp
 npm install
 cp .env.example .env.local
 npm run dev
 ```
 
-Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com a URL do projecto e a chave pública/publishable do Supabase. Nunca coloque a service_role key no frontend.
+Configurar no ficheiro `.env.local`:
 
-## Publicação
-O projecto está preparado para Vercel. Build command: `npm run build`; output directory: `dist`; framework: Vite.
+```env
+VITE_SUPABASE_URL=https://SEU-PROJECTO.supabase.co
+VITE_SUPABASE_ANON_KEY=SUA_CHAVE_PUBLICAVEL
+```
 
-## Conteúdo
-O portal apresenta informação institucional, eixos programáticos, notícias, agenda, documentos públicos e formulário de contacto. Notícias, eventos e documentos são carregados das tabelas públicas do Supabase.
+Gerar a versão de produção:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Segurança
+
+- Nunca incluir a chave `service_role` no frontend.
+- Manter as políticas Row Level Security activas e adequadas às tabelas públicas.
+- Guardar credenciais privadas apenas nas variáveis de ambiente do serviço de publicação.
+
+---
+
+Documentação técnica do projecto. Os conteúdos e dados devem ser mantidos actualizados pela equipa responsável.
